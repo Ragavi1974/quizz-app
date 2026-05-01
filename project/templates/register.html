@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+  <div class="col-md-6 col-lg-5 fade-up">
+    <div class="soft-card p-4 p-md-5">
+      <h3 class="text-center mb-4 panel-title">Create CrashQuiz Account</h3>
+
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Username</label>
+          <input class="form-control" type="text" name="username" placeholder="Enter username" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email</label>
+          <input class="form-control" type="email" name="email" placeholder="Enter email address" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Password</label>
+          <input class="form-control" type="password" name="password" id="password" placeholder="Minimum 6 characters" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Confirm Password</label>
+          <input class="form-control" type="password" id="confirmPassword" placeholder="Re-enter password" required>
+          <div id="passwordError" class="text-danger small mt-1"></div>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Role</label>
+          <select class="form-select" name="role" required>
+            <option value="">Select Role</option>
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+          </select>
+        </div>
+
+        <button class="btn btn-brand w-100" type="submit">Register</button>
+      </form>
+
+      <div class="text-center mt-3 text-muted">
+        Already have an account?
+        <a href="{{ url_for('login') }}" class="fw-semibold">Login here</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

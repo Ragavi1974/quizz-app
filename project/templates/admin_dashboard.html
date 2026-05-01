@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-7 fade-up">
+    <div class="soft-card p-4 p-md-5">
+      <h2 class="panel-title">Admin Dashboard</h2>
+      <p class="text-muted mb-1"><strong>Welcome:</strong> {{ username }}</p>
+      <p class="text-muted"><strong>Role:</strong> {{ role }}</p>
+
+      <div class="mt-4 d-flex gap-2 flex-wrap">
+        <a href="#" class="btn btn-danger">Manage Users</a>
+        <a href="#" class="btn btn-warning">System Settings</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

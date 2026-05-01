@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-9 fade-up">
+    <div class="soft-card p-4 p-md-5">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h3 class="panel-title mb-0">Available Quizzes</h3>
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-outline-secondary">Back</a>
+      </div>
+
+      {% if quizzes %}
+        <div class="d-grid gap-3">
+          {% for quiz in quizzes %}
+            <div class="list-card p-3">
+              <div class="d-flex w-100 justify-content-between flex-wrap gap-2">
+                <h5 class="mb-1">{{ quiz.title }}</h5>
+                <small class="text-muted">{{ quiz.created_at.strftime('%d-%m-%Y') }}</small>
+              </div>
+              <p class="mb-1 text-muted">{{ quiz.description or "No description" }}</p>
+              <small class="text-secondary">Created by: {{ quiz.teacher.username }} | {{ quiz.questions|length }} Questions</small>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted mb-0">No quizzes published yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

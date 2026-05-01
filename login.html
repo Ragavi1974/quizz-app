@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5 fade-up">
+    <div class="soft-card p-4 p-md-5">
+      <h3 class="panel-title text-center mb-4">Login to CrashQuiz</h3>
+
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-brand w-100">Login</button>
+      </form>
+
+      <p class="text-center text-muted mt-3 mb-0">
+        New user? <a href="{{ url_for('register') }}">Create account</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+  <div class="col-md-10 fade-up">
+    <div class="soft-card p-4 p-md-5">
+      <h3 class="panel-title mb-3">Create Quiz</h3>
+      <form method="POST">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h5 class="mb-3 panel-title">Quiz Details</h5>
+            <div class="mb-3">
+              <label class="form-label">Quiz Title</label>
+              <input type="text" name="title" class="form-control" placeholder="Example: Python Basics" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea name="description" class="form-control" rows="4" placeholder="What is this quiz about?"></textarea>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <h5 class="mb-3 panel-title">AI Question Generator</h5>
+            <div class="mb-3">
+              <label class="form-label">Topic</label>
+              <input type="text" class="form-control" id="aiTopic" placeholder="Example: Python loops">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Teacher Instruction</label>
+              <textarea class="form-control" id="aiInstruction" rows="3" placeholder="Example: Focus on real-world examples and include tricky distractors"></textarea>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label">Difficulty</label>
+                <select class="form-select" id="aiDifficulty">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Question Count</label>
+                <input type="number" class="form-control" id="aiCount" min="1" max="20" value="5">
+              </div>
+            </div>
+            <button type="button" class="btn btn-accent mt-3" id="generateAiBtn">Generate with AI</button>
+            <div id="aiStatus" class="small mt-2 text-muted"></div>
+          </div>
+        </div>
+
+        <input type="hidden" name="ai_generated_payload" id="aiGeneratedPayload">
+
+        <div class="mt-4" id="aiPreviewWrap" style="display:none;">
+          <h5 class="panel-title mb-3">AI Generated Questions Preview</h5>
+          <div id="aiPreviewList" class="d-grid gap-3"></div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-brand">Create Quiz</button>
+          <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-outline-secondary ms-2">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

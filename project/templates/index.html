@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="text-center py-5">
+  <div class="fade-up">
+    <h1 class="hero-title">CrashQuiz</h1>
+    <p class="hero-sub mt-3 fs-5">
+      Fast role-based quiz platform for students and teachers.
+      Build quizzes, share instantly, and learn with clarity.
+    </p>
+
+    <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{{ url_for('register') }}" class="btn btn-brand btn-lg">Create Account</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-brand btn-lg">Login</a>
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mt-4">
+  <div class="col-md-4 fade-up">
+    <div class="soft-card p-4 h-100">
+      <h5 class="panel-title">Teacher Control</h5>
+      <p class="text-muted mb-0">Create and manage quizzes with clean dashboard flow.</p>
+    </div>
+  </div>
+  <div class="col-md-4 fade-up">
+    <div class="soft-card p-4 h-100">
+      <h5 class="panel-title">Student Access</h5>
+      <p class="text-muted mb-0">Students can see available quizzes from one place.</p>
+    </div>
+  </div>
+  <div class="col-md-4 fade-up">
+    <div class="soft-card p-4 h-100">
+      <h5 class="panel-title">Crash Speed</h5>
+      <p class="text-muted mb-0">Simple workflow now, ready for next quiz question module.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
